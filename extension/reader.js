@@ -21,7 +21,7 @@ function serial(s){return String(ISSUES.indexOf(s)+1).padStart(3,"0");}
 function art(s){
   const f=el("figure","artwork");
   if(s.image){f.append(img(s.image,s.alt));return f;}
-  if(!["2026-11-20","2026-11-21"].includes(s.date)){f.append(gridTable(s));return f;}
+  if(!["2026-11-20","2026-11-21"].includes(s.date))return gridTable(s,"cover-table");
   const game=s.track==="博弈论";
   f.classList.add("type-art",game?"art-game":"art-choice");
   const left=el("div","art-half"),right=el("div","art-half");
@@ -39,8 +39,9 @@ function sourceLink(pair){return link(pair[0]+" ↗",pair[1],"source-link");}
 function textBlock(label,title,copy){
   const section=el("section","chapter");return add(section,el("p","eyebrow",label),el("h2","",title),el("p","body-copy",copy));
 }
-function gridTable(s){
-  const section=el("section","ledger-section");const table=el("table","ledger");
+function gridTable(s, className="ledger-section"){
+  const section=el("section",className);const table=el("table","ledger");
+  if(s.tableStyle==="comparison"||s.tableStyle==="timeline")table.classList.add("ledger-"+s.tableStyle);
   table.append(el("caption","",s.tableTitle));const thead=el("thead"),tr=el("tr");for(const x of s.columns){const th=el("th","",x);th.scope="col";tr.append(th);}thead.append(tr);
   const tbody=el("tbody");for(const row of s.rows){const r=el("tr");row.forEach((v,i)=>{const item=el(i?"td":"th","",v);if(!i)item.scope="row";r.append(item);});tbody.append(r);}
   add(table,thead,tbody);return add(section,table,el("p","caption",s.note));
@@ -71,10 +72,13 @@ function article(s,today,home){
   add(left,el("p","eyebrow",label+"  /  VOL. "+serial(s)),titleBlock(s),el("p","deck",s.lead));
   const buttons=el("div","actions");const start=el("button","primary","开始阅读 ↓");start.onclick=()=>document.getElementById("lesson").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
   buttons.append(start);if(s.figma)buttons.append(link("Figma 图解 ↗",s.figma,"text-link"));left.append(buttons);const visual=el("div","cover-visual");
-  add(visual,art(s),add(el("div","art-caption"),el("span","",s.concept),el("span","",pretty(s.date))));
+  const illustration=art(s);
+  add(visual,illustration,add(el("div","art-caption"),el("span","",s.concept),el("span","",pretty(s.date))));
   add(hero,left,visual);main.append(hero);
   const spread=el("div","spread"),body=el("article","article");body.id="lesson";
-  add(body,textBlock("生活现场",s.storyTitle,s.story),gridTable(s),textBlock("经济学概念",s.concept,s.meaning),textBlock("再往前一步",s.deeperTitle,s.deeper));
+  body.append(textBlock("生活现场",s.storyTitle,s.story));
+  if(!illustration.classList.contains("cover-table"))body.append(gridTable(s));
+  add(body,textBlock("经济学概念",s.concept,s.meaning),textBlock("再往前一步",s.deeperTitle,s.deeper));
   if(s.decisionTakeaway){
     const closing=el("section","chapter");
     body.append(add(closing,el("h2","","用在下一次选择"),el("p","body-copy",s.decisionTakeaway)));

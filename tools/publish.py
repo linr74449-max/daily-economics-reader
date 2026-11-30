@@ -13,6 +13,8 @@ TRACKS = {"微观经济学", "博弈论", "宏观与公共财政", "金融市场
 
 
 def https(url, domains=None):
+    if not isinstance(url, str):
+        return False
     address = urlparse(url)
     return address.scheme == "https" and address.hostname and (not domains or address.hostname in domains)
 
@@ -28,11 +30,15 @@ def validate(path, *, public=False):
             raise ValueError(f"{path.name}: empty or invalid decisionTakeaway")
     if date.fromisoformat(issue["date"]).isoformat() != path.stem or issue["track"] not in TRACKS:
         raise ValueError(f"{path.name}: date or learning track")
+    if issue.get("tableStyle", "ledger") not in ("ledger", "comparison", "timeline"):
+        raise ValueError(f"{path.name}: unknown table style")
     original = issue.get("designFormat") == "original-graphic"
     if original and (not issue.get("image") or not issue.get("alt")):
         raise ValueError(f"{path.name}: original graphic requires an image and alt text")
-    if (("figma" in issue) or (not public and not original)) and not https(issue.get("figma",""), {"www.figma.com", "figma.com"}):
+    if ("figma" in issue or issue.get("publicFigma") is True) and not https(issue.get("figma"), {"www.figma.com", "figma.com"}):
         raise ValueError(f"{path.name}: Figma issue URL")
+    if "art" in issue and not https(issue["art"], {"canva.link", "www.canva.com", "canva.com"}):
+        raise ValueError(f"{path.name}: Canva artwork URL")
     if "image" in issue:
         image = issue["image"]
         if public and image.startswith(("data:image/png;base64,", "data:image/jpeg;base64,", "data:image/webp;base64,")):
@@ -40,8 +46,9 @@ def validate(path, *, public=False):
         else:
             asset = (EXT / image).resolve()
             valid_image = asset.is_relative_to(EXT / "assets") and asset.is_file()
-        if not valid_image or not issue.get("alt") or (not public and not original and not https(issue.get("art",""), {"canva.link", "www.canva.com"})):
-            raise ValueError(f"{path.name}: artwork or credit")
+        alt = issue.get("alt")
+        if not valid_image or not isinstance(alt, str) or not alt.strip():
+            raise ValueError(f"{path.name}: artwork or alt text")
     if len(issue["columns"]) < 2 or not issue["rows"] or any(len(r) != len(issue["columns"]) for r in issue["rows"]):
         raise ValueError(f"{path.name}: inconsistent table columns")
     if not issue["sources"] or any(not label or not https(url) for label, url in issue["sources"]):

@@ -49,7 +49,7 @@
 
 ## 维护与校验
 
-每个刊期的可编辑原文在 [issues/](issues/)。新增一期时，按日期创建 JSON，写明学科、概念、生活场景、图表、关键假设及出处，填入 Figma 定稿链接。用 `decisionTakeaway` 写一段正文结尾，把本期概念带回一个现实决定，点明哪项限制或条件值得在作选择前确认。已有配图放在 [extension/assets/](extension/assets/)。
+每个刊期的可编辑原文在 [issues/](issues/)。新增一期时，按日期创建 JSON，写明学科、概念、生活场景、图表、关键假设及出处。用 `decisionTakeaway` 写一段正文结尾，把本期概念带回一个现实决定。公开阅读页是定稿，`tableStyle` 可选 `ledger`（账本，默认）、`comparison`（并列对照）或 `timeline`（时间线，第一列为时间或阶段）。能解释案例的自绘刊图可用 `designFormat: "original-graphic"`，同时提供 `image` 和 `alt`。仓库中的配图放在 [extension/assets/](extension/assets/)。复杂插图和专题版面可按需使用 Canva 和 Figma。工具不可用时，核验过的站内版直接出刊。
 
 用 Python 3.9 或以上版本运行：
 
