@@ -47,5 +47,19 @@
     "track": "微观经济学",
     "concept": "市场均衡",
     "sha": "d4daab3d4597bdd2b6c5a872d08ffaaa98fd4f7a"
+  },
+  {
+    "date": "2026-12-03",
+    "title": "每页贵两分钱，营业额反而多九十六元",
+    "track": "微观经济学",
+    "concept": "需求价格弹性",
+    "sha": "5d50bcd300b14fd7ee696e40ab7166c7c610e8b8"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "两家都降两元，各少赚六十元",
+    "track": "博弈论",
+    "concept": "收益矩阵",
+    "sha": "a9054d1bbce6f58a2f30c8c138de16c9e3616386"
   }
 ]
