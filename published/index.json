@@ -61,5 +61,12 @@
     "track": "博弈论",
     "concept": "收益矩阵",
     "sha": "a9054d1bbce6f58a2f30c8c138de16c9e3616386"
+  },
+  {
+    "date": "2026-12-05",
+    "title": "对方选上午，我把示波器留到下午",
+    "track": "博弈论",
+    "concept": "最优反应",
+    "sha": "36ac93957ec35ccfec29c998a93c8e3b92fb6871"
   }
 ]
