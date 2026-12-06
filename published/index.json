@@ -68,5 +68,12 @@
     "track": "博弈论",
     "concept": "最优反应",
     "sha": "36ac93957ec35ccfec29c998a93c8e3b92fb6871"
+  },
+  {
+    "date": "2026-12-06",
+    "title": "两个错峰方案，都没人愿意先改",
+    "track": "博弈论",
+    "concept": "纳什均衡",
+    "sha": "586b7e72017d4efcac8ddb09e1e11a18a65003ee"
   }
 ]
