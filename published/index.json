@@ -75,5 +75,12 @@
     "track": "博弈论",
     "concept": "纳什均衡",
     "sha": "586b7e72017d4efcac8ddb09e1e11a18a65003ee"
+  },
+  {
+    "date": "2026-12-07",
+    "title": "多绕十分钟探头，换来以后每周都省时",
+    "track": "博弈论",
+    "concept": "重复博弈",
+    "sha": "20220abec5b23dcf53f664fa9883d1d08cfe632e"
   }
 ]
